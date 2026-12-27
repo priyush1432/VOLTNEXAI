@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">VoltXnes India</string>
+    <string name="brand_name">VoltXnes</string>
+    <string name="brand_tagline">Powering Phones. Powering Brands.</string>
+    <string name="simulation_badge">SIMULATION MODE</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_map">Explore Map</string>
+    <string name="nav_scan">Scan QR</string>
+    <string name="nav_bookings">My Bookings</string>
+    <string name="nav_profile">Profile</string>
+    <string name="auth_cta_google">Sign in with Google</string>
+    <string name="nearest_stations_title">Nearest VoltXnes Stations</string>
+    <string name="how_to_use_title">How to Use VoltXnes</string>
+    <string name="locker_ready_title">Your Locker Is Ready!</string>
+    <string name="charging_session_title">Your Charging Session</string>
+</resources>

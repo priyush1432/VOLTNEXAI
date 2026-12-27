@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated VoltXnes India user profile (PII restricted to owner and admin).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the account owner." },
+        "displayName": { "type": "string", "description": "User full display name." },
+        "email": { "type": "string", "description": "User email address from Google account." },
+        "phoneNumber": { "type": "string", "description": "Registered Indian mobile number." },
+        "phoneVerified": { "type": "boolean", "description": "Whether mobile number OTP verification completed (simulated in demo)." },
+        "photoUri": { "type": "string", "description": "Profile avatar URI from Google or Photo Picker." },
+        "preferredCity": { "type": "string", "description": "User preferred Indian city." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "ChargingMachine": {
+      "title": "ChargingMachine",
+      "description": "VoltXnes triangular three-sided charging kiosk with two ad screens and 10 secure numbered lockers.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "description": "Unique station code such as VX-001." },
+        "name": { "type": "string", "description": "Human-readable station name." },
+        "category": { "type": "string", "enum": ["RAILWAY", "AIRPORT", "METRO", "BUS_STOP", "MALL", "COLLEGE", "HOSPITAL", "PUBLIC"] },
+        "state": { "type": "string", "description": "Indian state name." },
+        "city": { "type": "string", "description": "Indian city name." },
+        "address": { "type": "string", "description": "Complete street address." },
+        "latitude": { "type": "number", "description": "GPS latitude in India bounds." },
+        "longitude": { "type": "number", "description": "GPS longitude in India bounds." },
+        "status": { "type": "string", "enum": ["ONLINE", "OFFLINE", "MAINTENANCE"] },
+        "active": { "type": "boolean", "description": "Whether the station is active in the directory." },
+        "totalSlots": { "type": "integer", "description": "Total locker slots (10)." },
+        "availableSlots": { "type": "integer", "description": "Current available slot count." },
+        "slotStates": { "type": "array", "description": "List of 10 slot statuses: AVAILABLE, OCCUPIED, FAULTY, or RESERVED." },
+        "powerWatts": { "type": "integer", "description": "Max fast-charging wattage per slot." },
+        "simulated": { "type": "boolean", "description": "Marks demo/simulated hardware units clearly." },
+        "activeAdId": { "type": "string", "description": "Optional assigned advertising campaign document ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["code", "name", "category", "state", "city", "address", "latitude", "longitude", "status", "active", "totalSlots", "availableSlots", "slotStates", "powerWatts", "simulated", "createdAt", "updatedAt"]
+    },
+    "ChargingBooking": {
+      "title": "ChargingBooking",
+      "description": "User charging locker reservation, payment verification metadata, hashed locker PIN, and session status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookingCode": { "type": "string" },
+        "machineId": { "type": "string" },
+        "machineCode": { "type": "string" },
+        "machineName": { "type": "string" },
+        "machineCity": { "type": "string" },
+        "slotNumber": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "amountInr": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["UPI_QR", "GOOGLE_PAY", "PHONEPE", "PAYTM", "OTHER_UPI"] },
+        "paymentRef": { "type": "string" },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "VERIFIED", "FAILED", "REFUNDED"] },
+        "sessionStatus": { "type": "string", "enum": ["PENDING_PAYMENT", "ACTIVE", "COMPLETED", "CANCELLED"] },
+        "lockerPinHash": { "type": "string", "description": "SHA-256 hex digest of temporary 6-digit locker PIN." },
+        "pinAttemptsLeft": { "type": "integer" },
+        "startTimeMillis": { "type": "integer" },
+        "endTimeMillis": { "type": "integer" },
+        "simulated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookingCode", "machineId", "machineCode", "machineName", "machineCity", "slotNumber", "durationMinutes", "amountInr", "paymentMethod", "paymentRef", "paymentStatus", "sessionStatus", "lockerPinHash", "pinAttemptsLeft", "startTimeMillis", "endTimeMillis", "simulated", "createdAt", "updatedAt"]
+    },
+    "PricingPlan": {
+      "title": "PricingPlan",
+      "description": "Configurable charging duration pricing tier.",
+      "type": "object",
+      "properties": {
+        "durationMinutes": { "type": "integer" },
+        "priceInr": { "type": "integer" },
+        "label": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["durationMinutes", "priceInr", "label", "enabled", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "AdCampaign": {
+      "title": "AdCampaign",
+      "description": "Digital screen advertising campaign running on VoltXnes side panels.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "advertiserName": { "type": "string" },
+        "headline": { "type": "string" },
+        "subtext": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PAUSED", "SCHEDULED", "ENDED"] },
+        "machineCodes": { "type": "array" },
+        "startDateMillis": { "type": "integer" },
+        "endDateMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "advertiserName", "headline", "subtext", "status", "machineCodes", "startDateMillis", "endDateMillis", "createdAt", "updatedAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "User customer support, locker-not-opening, payment issue, fault report, or refund request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "category": { "type": "string", "enum": ["LOCKER_ISSUE", "PAYMENT_ISSUE", "MACHINE_FAULT", "REFUND_REQUEST", "GENERAL"] },
+        "machineCode": { "type": "string" },
+        "bookingCode": { "type": "string" },
+        "subject": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "IN_REVIEW", "RESOLVED"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "subject", "description", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": "object",
+      "description": "Trusted admin role marker documents."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles."
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/ChargingBooking" },
+      "description": "User-isolated charging slot bookings, receipts, and session state."
+    },
+    "/machines/{machineId}": {
+      "schema": { "$ref": "#/entities/ChargingMachine" },
+      "description": "Registered VoltXnes charging kiosk catalog with 10-slot live status."
+    },
+    "/pricing_plans/{planId}": {
+      "schema": { "$ref": "#/entities/PricingPlan" },
+      "description": "Configurable charging duration pricing tiers."
+    },
+    "/ad_campaigns/{adId}": {
+      "schema": { "$ref": "#/entities/AdCampaign" },
+      "description": "Digital kiosk screen advertising campaigns."
+    },
+    "/support_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer support, fault reports, locker rescue, and refund tickets."
+    }
+  }
+}

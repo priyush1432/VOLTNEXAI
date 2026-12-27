@@ -1,0 +1,6 @@
+{
+  "name": "VoltXnes India",
+  "description": "Smart public mobile phone charging network across India with live station map, 10-slot secure locker booking, UPI payment flow, PIN retrieval, countdown timer, receipts, support, and admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
